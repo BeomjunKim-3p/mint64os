@@ -24,6 +24,7 @@ add_custom_command(
 #file(GLOB_RECURSE K32_ASOURCES "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.asm")
 set(K32_ASOURCES 
 	${CMAKE_CURRENT_SOURCE_DIR}/Source/ModeSwitch.asm
+	${CMAKE_CURRENT_SOURCE_DIR}/Source/memset.asm
 )
 set(K32_CSOURCES 
 	${CMAKE_CURRENT_SOURCE_DIR}/Source/Main.c 
@@ -45,7 +46,7 @@ target_compile_options(K32_Objs PRIVATE
 # 4. 링크 및 바이너리 최종 결합
 add_custom_command(
     OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/Kernel32.bin
-    COMMAND ${LD32} -o ${K32_TEMP}/Kernel32.elf $<TARGET_OBJECTS:K32_Objs>
+    COMMAND ${LD32} -o ${K32_TEMP}/Kernel32.elf /usr/lib/llvm-18/lib/clang/18/lib/linux/libclang_rt.builtins-i386.a $<TARGET_OBJECTS:K32_Objs>
     COMMAND ${OC32}  ${K32_TEMP}/Kernel32.elf ${K32_TEMP}/Kernel32.elf.bin
     COMMAND cat ${K32_TEMP}/EntryPoint.bin ${K32_TEMP}/Kernel32.elf.bin > ${CMAKE_CURRENT_BINARY_DIR}/Kernel32.bin
     DEPENDS ${K32_TEMP}/EntryPoint.bin K32_Objs

@@ -23,8 +23,7 @@ BYTE screenline;
 
 void Main(void)
 {
-	//screenline = *((BYTE *)0x90000);
-    screenline = 14;
+	screenline = *((BYTE *)0x90000);
 
 	char vcTemp[2] = {
 		0,
@@ -194,7 +193,7 @@ void Main(void)
 
 #undef SuccessMsg
 }
-
+#if 0
 BOOL mintPrintString(int iX, int iY, const char *pcString, BYTE Attribute)
 {
 
@@ -215,7 +214,6 @@ BOOL mintPrintString(int iX, int iY, const char *pcString, BYTE Attribute)
 
     return !!i;
 }
-
 void itoa(int n, char str[])
 {
     int i = 0;
@@ -251,4 +249,5 @@ void itoa(int n, char str[])
         end--;
     }
 }
+#endif
 #endif /** original */

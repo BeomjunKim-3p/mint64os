@@ -13,6 +13,7 @@ set(K64_SOURCES
 	Private/Descriptor.c
 	Private/Utility.c
 	Private/AssemblyUtility.asm
+	Private/memset.asm
 )
 set(K64_HEADERS
 	Public/AssemblyUtility.h
