@@ -8,10 +8,10 @@ memset:
     push ebp
     mov ebp, esp
     push edi
-    mov edi, [ebp+4]        ; dest
-    mov al, [ebp+8]         ; c (low byte)
-    mov ecx, [ebp+12]       ; n
-    mov edx, [ebp+4]        ; save dest for return
+    mov edi, [ebp+8]        ; dest
+    mov al, [ebp+12]        ; c (low byte)
+    mov ecx, [ebp+16]       ; n
+    mov edx, [ebp+8]        ; save dest for return
     test ecx, ecx
     jz .done
     rep stosb
