@@ -1,5 +1,6 @@
 #include "Descriptor.h"
 #include "Console.h"
+#include "Utility.h"
 
 
 // GDT 및 TSS
