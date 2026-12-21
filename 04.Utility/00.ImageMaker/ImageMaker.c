@@ -117,7 +117,11 @@ int main(int argc, char *argv[])
 		while (lCurrentSize < FLOPPYSIZE) {
 			int iRemain = FLOPPYSIZE - (int)lCurrentSize;
 			int iWriteSize = (iRemain > BYTESOFSECTOR) ? BYTESOFSECTOR : iRemain;
-			write(iTargetFd, vcZero, iWriteSize);
+			if (write(iTargetFd, vcZero, iWriteSize) != iWriteSize) {
+				fprintf(stderr, "[ERROR] Failed to pad Disk.img.\n");
+				close(iTargetFd);
+				return 1;
+			}
 			lCurrentSize += iWriteSize;
 		}
 	}
