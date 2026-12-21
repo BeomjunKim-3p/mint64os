@@ -13,6 +13,7 @@
 #include <sys/types.h>
 
 #define BYTESOFSECTOR 512
+#define FLOPPYSIZE (1440 * 1024)
 
 // 함수 선언
 int AdjustInSectorSize(int iFd, int iSourceSize);
@@ -106,6 +107,21 @@ int main(int argc, char *argv[])
 	                       iKernel32SectorCount + iKernel64SectorCount,
 	                       iKernel32SectorCount);
 	printf("[INFO] Image file create complete\n");
+
+	// 이미지 파일을 1.44MB 표준 플로피 디스크 크기로 0을 채워 확장
+	// (QEMU가 표준 플로피 지오메트리로 인식하도록 하기 위함)
+	lseek(iTargetFd, 0, SEEK_END);
+	{
+		char vcZero[BYTESOFSECTOR] = { 0, };
+		long lCurrentSize = lseek(iTargetFd, 0, SEEK_CUR);
+		while (lCurrentSize < FLOPPYSIZE) {
+			int iRemain = FLOPPYSIZE - (int)lCurrentSize;
+			int iWriteSize = (iRemain > BYTESOFSECTOR) ? BYTESOFSECTOR : iRemain;
+			write(iTargetFd, vcZero, iWriteSize);
+			lCurrentSize += iWriteSize;
+		}
+	}
+	printf("[INFO] Image size adjusted to [1474560] bytes\n");
 
 	close(iTargetFd);
 	return 0;

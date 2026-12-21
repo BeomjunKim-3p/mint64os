@@ -14,16 +14,13 @@ const char *SuccessMsg;
 const char *ErrorMsg;
 const char *PassMsg;
 const char *FailMsg;
-char TempBuffer[20] = {
-        0,
-};
 
 // Main 함수
 void Main(void)
 {
 	//__asm__ __volatile__("mov %%dx, %0" : "=m"(screenline) : : "dx");
-	/* 심심해서 만든거
-	BYTE* Screen = (BYTE*) 0xB8000;
+	// 심심해서 만든거
+	/*BYTE* Screen = (BYTE*) 0xB8000;
 	for ( int i = 0 ; i < 2 ; i++ )
 	{
 	    for ( int j = 0 ; j < 8 ; j++ )
@@ -55,8 +52,8 @@ void Main(void)
 	        Screen[( 80*23 + i * 80 + j ) * 2] = 0xDB;
 	        Screen[( 80*23 + i * 80 + j ) * 2 + 1] = (BYTE)( i * 8 + j );
 	    }
-	}
-	*/
+	}*/
+	
 
 	// DWORD i;
 	DWORD dwEAX, dwEBX, dwECX, dwEDX;
@@ -87,26 +84,25 @@ void Main(void)
 	}
 
 	// IA-32e 모드의 커널 영역 초기화
-	mintPrintString(1, (int)(++screenline) /*line 7*/,
+	mintPrintString(1, (int)(++screenline),
 	                "IA-32e Kernel Area Initializing", 0x0F);
 	if (mintInitializeKernel64Area()) {
-		mintPrintString(70, (int)screenline /*line 7*/, SuccessMsg,
+		mintPrintString(70, (int)screenline, SuccessMsg,
 		                0x0A);
 	} else {
-		mintPrintString(72, (int)screenline /*line 7*/, ErrorMsg, 0x0C);
+		mintPrintString(72, (int)screenline, ErrorMsg, 0x0C);
 		mintPrintString(
-		        1, (int)(++screenline) /*line 8*/,
+		        1, (int)(++screenline) ,
 		        "Kernel Area Initialization Failed. System Halted.",
 		        0x0F);
-		while (1)
-			;
+		while (1);
 	}
 
 	// IA-32e 모드 커널 위한 페이지 테이블 생성
-	mintPrintString(1, (int)(++screenline) /*line 8*/,
+	mintPrintString(1, (int)(++screenline) ,
 	                "IA-32e Page Tables Initializing", 0x0F);
 	mintInitializePageTables();
-	mintPrintString(70, (int)screenline /*line 8*/, SuccessMsg, 0x0A);
+	mintPrintString(70, (int)screenline , SuccessMsg, 0x0A);
 
 	// 프로세서 제조사 정보 읽기
 	mintReadCPUID(0x00, &dwEAX, &dwEBX, &dwECX, &dwEDX);
@@ -114,19 +110,13 @@ void Main(void)
 	*((DWORD *)vcVendorString + 1) = dwEDX;
 	*((DWORD *)vcVendorString + 2) = dwECX;
 
-	TempBuffer[0] = '[';
-	*(DWORD *)(TempBuffer + 1) = dwEBX;
-	*(DWORD *)(TempBuffer + 5) = dwEDX;
-	*(DWORD *)(TempBuffer + 9) = dwECX;
-	TempBuffer[13] = ']';
-	TempBuffer[14] = '\0'; // 문자열 종료
 
 	mintPrintString(1, (int)(++screenline) /*line 9*/,
 	                "Processor Vender String", 0x0F);
-	mintPrintString(65, (int)screenline /*line 9*/, TempBuffer, 0x0F);
-
+	mintPrintString(65, (int)screenline /*line 9*/, "[", 0x0F);
+	mintPrintString(66, (int)screenline, vcVendorString, 0x0F);
+	mintPrintString(78, (int)screenline /*line 9*/, "]", 0x0F);
 	// 64비트 지원 유무 확인
-	mintReadCPUID(0x80000001, &dwEAX, &dwEBX, &dwECX, &dwEDX);
 	mintPrintString(1, (int)(++screenline) /*line 10*/,
 	                "64bit Mode Support Check", 0x0F);
 	if (dwEDX & (1 << 29)) {
@@ -137,17 +127,16 @@ void Main(void)
 		                "This processor does not support 64bit Mode. "
 		                "System Halted.",
 		                0x0F);
-		while (1)
-			;
+		while (1);
 	}
 
-	mintPrintString(1, (int)(++screenline) /*line 11*/,
+	mintPrintString(1, (int)(++screenline) ,
 	                "Copy IA-32e Kernel to 2MB Address", 0x0F);
 	mintCopyKernel64ImageTo2MB();
-	mintPrintString(70, (int)screenline /*line 11*/, SuccessMsg, 0x0A);
+	mintPrintString(70, (int)screenline , SuccessMsg, 0x0A);
 
 	// IA-32e 모드로 전환
-	mintPrintString(1, (int)(++screenline) /*line 11*/,
+	mintPrintString(1, (int)(++screenline) ,
 	                "Switching To IA-32e Mode", 0x0F);
 	BYTE *screenLineSwitchPtr = (BYTE *)0x90000;
 	*screenLineSwitchPtr = screenline;

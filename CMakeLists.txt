@@ -16,11 +16,11 @@ set(CMAKE_ASM_NASM_COMPILE_OBJECT "<CMAKE_ASM_NASM_COMPILER> <DEFINES> <INCLUDES
 # --- 도구 경로 설정 (사용자 환경에 맞춰 수정 필요) ---
 set(CROSS_COMPILE_PATH "")
 set(CC32 "clang")
-set(LD32 "ld")
+set(LD32 "ld.lld")
 set(OC32 "llvm-objcopy")
 
 set(CC64 "clang")
-set(LD64 "ld")
+set(LD64 "ld.lld")
 set(OC64 "llvm-objcopy")
 
 # --- ImageMaker 빌드 (네이티브 호스트 컴파일) ---
@@ -30,7 +30,7 @@ set(_IMAGEMAKER_BIN ${CMAKE_BINARY_DIR}/Utility/ImageMaker.elf)
 add_custom_command(
     OUTPUT ${_IMAGEMAKER_BIN}
     COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/Utility
-    COMMAND gcc -o ${_IMAGEMAKER_BIN} ${_IMAGEMAKER_SRC}
+    COMMAND clang -o ${_IMAGEMAKER_BIN} ${_IMAGEMAKER_SRC}
     DEPENDS ${_IMAGEMAKER_SRC}
     COMMENT "Building ImageMaker.elf (native host tool)"
     VERBATIM

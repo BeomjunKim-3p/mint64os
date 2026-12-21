@@ -23,7 +23,7 @@ target_compile_options(K64_Objs PRIVATE
 
 add_custom_command(
     OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/Kernel64.bin
-    COMMAND ${LD64} -melf_x86_64 -T ${CMAKE_CURRENT_SOURCE_DIR}/elf_x86_64.x -nostdlib -e Main -Ttext 0x200000 -o ${K64_TEMP}/Kernel64.elf ${K64_TEMP}/EntryPoint.o "$<TARGET_OBJECTS:K64_Objs>"
+    COMMAND ${LD64} -melf_x86_64 -T ${CMAKE_CURRENT_SOURCE_DIR}/elf_x86_64.x -nostdlib -e Main -Ttext 0x200000 -o ${K64_TEMP}/Kernel64.elf ${K64_TEMP}/EntryPoint.o "$<TARGET_OBJECTS:K64_Objs>" /usr/lib/llvm-18/lib/clang/18/lib/linux/libclang_rt.builtins-x86_64.a
     COMMAND ${OC64} -j .text -j .data -j .rodata -j .bss -S -O binary ${K64_TEMP}/Kernel64.elf ${CMAKE_CURRENT_BINARY_DIR}/Kernel64.bin
     DEPENDS ${K64_TEMP}/EntryPoint.o K64_Objs
     COMMAND_EXPAND_LISTS
