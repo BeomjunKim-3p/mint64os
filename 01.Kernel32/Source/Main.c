@@ -119,6 +119,7 @@ void Main(void)
 	// 64비트 지원 유무 확인
 	mintPrintString(1, (int)(++screenline) /*line 10*/,
 	                "64bit Mode Support Check", 0x0F);
+	mintReadCPUID(0x80000001, &dwEAX, &dwEBX, &dwECX, &dwEDX);
 	if (dwEDX & (1 << 29)) {
 		mintPrintString(73, (int)screenline /*line 10*/, PassMsg, 0x0A);
 	} else {
